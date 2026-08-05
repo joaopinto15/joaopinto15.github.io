@@ -104,9 +104,9 @@ export const DATA = {
   education: [
     {
       school: "University of Porto",
-      href: "https://www.up.pt/fcup/en/",
-      degree: "Master's Degree in CyberSecurity",
-      logoUrl: "/fcup.svg",
+      href: "https://www.up.pt/feup/en/study/masters-degree/master-programmes/feup/22862/",
+      degree: "Master's Degree in Informatics and Computing",
+      logoUrl: "/feup.jpeg",
       start: "2026",
       end: "Current",
     },
