@@ -177,22 +177,27 @@ export const DATA = {
       video: "/k8s.mp4",
     },
     {
-      title: "Neovim Config",
-      href: "https://github.com/joaopinto15/nvim",
-      dates: "Jun 2026 - Present",
+      title: "Skill Library",
+      href: "https://joaopinto15.github.io/skills/",
+      dates: "Aug 2026 - Present",
       active: true,
       description:
-        "A minimal Neovim configuration built around Neovim's native package manager, without relying on a distribution. It includes essentials for fuzzy finding, LSP support, Mason-managed tooling, and Treesitter-powered syntax highlighting.",
-      technologies: ["Lua", "Fuzzy Finder", "LSP", "Mason", "Treesitter"],
+        "A curated collection of reusable skills for Claude AI agents, organized into coding, general, productivity, and personal categories. Each skill is a modular prompt with a SKILL.md defining when it fires and the instructions the agent follows, with a catalog auto-generated from source files via GitHub Actions.",
+      technologies: ["Claude Code", "Markdown", "Prompt engineering", "Ai"],
       links: [
         {
           type: "Source",
-          href: "https://github.com/joaopinto15/nvim",
+          href: "https://github.com/joaopinto15/skills",
           icon: <Icons.github className="size-3" />,
         },
+        {
+          type: "Website",
+          href: "https://joaopinto15.github.io/skills/",
+          icon: <Icons.globe className="size-3" />,
+        },
       ],
-      image: "/nvim.png",
-      video: "",
+      image: "",
+      video: "/skills.mp4",
     },
   ],
 } as const;
