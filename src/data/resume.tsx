@@ -199,5 +199,23 @@ export const DATA = {
       image: "",
       video: "/skills.mp4",
     },
+    {
+      title: "brain-map",
+      href: "https://github.com/joaopinto15/brain-map",
+      dates: "Aug 2026 - Present",
+      active: true,
+      description:
+        "A native desktop app that turns a folder of markdown notes into an interactive knowledge graph. Point it at a vault (local, git, or rclone drive), watch the graph assemble node by node, then read, search, and edit notes with vi-style navigation. Frontmatter drives node types, tags, and trust signals; wikilinks become edges. Fully local, no browser or server.",
+      technologies: ["Rust", "egui", "Markdown", "Nix", "Knowledge Graph"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/joaopinto15/brain-map",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "/brain-map.mp4",
+    },
   ],
 } as const;
