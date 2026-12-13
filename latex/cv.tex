@@ -1,0 +1,228 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Pacotes:
+\usepackage[
+    ignoreheadfoot,
+    top=0.5 cm,
+    bottom=2 cm,
+    left=2 cm,
+    right=2 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{footnote}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 0, 0}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage{graphicx} % Adicionado para incluir imagens
+\usepackage[
+    pdftitle={Currículo de João Pinto},
+    pdfauthor={João Pinto},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\else
+    \usepackage[T1]{fontenc}
+\fi
+\usepackage{charter}
+\usepackage{etoolbox}
+
+% ======= ADIÇÃO PARA FOTO CIRCULAR =======
+\usepackage{tikz}
+% (não precisamos de \usetikzlibrary{calc} nesta variante inline)
+\newcommand{\roundphoto}[2]{% \roundphoto{dim}{ficheiro}
+  \begin{tikzpicture}
+    \clip (0,0) circle (#1/2);
+    \node at (0,0) {\includegraphics[width=#1,height=#1]{#2}};
+    \draw[line width=0.6pt, color=white] (0,0) circle (#1/2);
+  \end{tikzpicture}%
+}
+% =========================================
+
+\raggedright
+\linespread{1.05}
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+\pagenumbering{gobble}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{0.4 cm}{0.22 cm}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.12 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.5cm,
+        labelindent=0pt
+    ]
+}{
+    \end{itemize}
+}
+\newenvironment{subhighlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=1.5cm, % Indentação mais profunda
+        label=$\vcenter{\hbox{\scriptsize$\circ$}}$ % Estilo diferente para o marcador
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.05}
+}{
+    \par\kern\topsep
+}
+
+\begin{document}
+
+% Cabeçalho
+\begin{header}
+    % ======= Name and title (left) =======
+    \begin{minipage}[c]{0.75\textwidth}
+        {\fontsize{25 pt}{25 pt}\selectfont \textbf{João Pinto}} \\[0.1cm]
+        {\fontsize{18 pt}{18 pt}\selectfont Software Engineer}
+    \end{minipage}
+    \hspace{1.05cm}
+    % ======= Photo (right) =======
+    \begin{minipage}[c]{0.18\textwidth}
+        \raggedleft
+        \roundphoto{3.5cm}{me.jpg}
+    \end{minipage}
+
+    % ======= Contact info =======
+    \vspace{-0.5cm}
+    \begin{flushleft}
+        \faIcon{address-card} Porto, Portugal \;|\;
+        \faEnvelope\ \href{mailto:pintojad03@gmail.com}{pintojad03@gmail.com} \;|\;
+        \faPhone\ \href{tel:+351-915-069-719}{(+351) 915 069 719} \\[3pt]
+        \faLinkedin\ \href{https://linkedin.com/in/joaopinto15}{linkedin.com/joaopinto15} \;|\;
+        \faGithub\ \href{https://github.com/joaopinto15}{github.com/joaopinto15} \;|\;
+        \faGlobe\ \href{https://joaopinto15.github.io}{joaopinto15.github.io}
+    \end{flushleft}
+\end{header}
+
+\newcommand{\cvtag}[1]{%
+  \tikz[baseline]\node[anchor=base,draw=black!30,rounded corners,inner xsep=1ex,inner ysep =0.75ex,text height=1.5ex,text depth=.25ex]{#1};
+}
+
+
+
+\newcommand{\cvskill}[2]{
+  \textcolor{black}{\textbf{#1}}\hfill
+  \foreach \x in {1,...,5}{%
+    \space{\ifnumgreater{\x}{#2}{\color{black!80!white!20}}{\color{black}}\faSquare}}\par%
+  \vspace{1pt}
+}
+
+
+
+% Seção de Educação
+\section{About Me}
+Software Engineer with practical, team-based development experience across the full software lifecycle, focused on backend engineering, AI integration and cybersecurity, currently pursuing a Master's degree in Informatics and Computing Engineering at FEUP.
+
+\section{Education}
+\textbf{\href{https://fe.up.pt}{Faculdade de Engenharia da Universidade do Porto}} \hfill \textbf{Porto, Portugal} \\
+Master's degree, Informatics and Computing Engineering \hfill \textit{Sept 2026 - Jul 2028} \\[0.1cm]
+\textbf{\href{https://www.isep.ipp.pt}{Instituto Superior de Engenharia do Porto}} \hfill \textbf{Porto, Portugal} \\
+Bachelor's degree, Software Engineering \hfill \textit{Sept 2022 - Jul 2025} \\
+
+% Seção de Experiências
+\section{Professional Experience}
+\textbf{\href{https://www.capgemini.com/pt-en/}{Capgemini}} \hfill \textbf{Porto, Portugal} \\
+\textit{Associate Software Engineer} \hfill Jan 2026 - Present \\
+\begin{highlights}
+    \item Contribute, as part of a team, to \textbf{.NET} microservices for a large-scale retail mobile app.
+    \item Help with \textbf{DevOps} for these services, deploying to \textbf{Kubernetes} and monitoring them in \textbf{Grafana}.
+    \item Take part in the \textbf{on-call} rotation, responding to production incidents to keep the system stable and secure.
+\end{highlights}
+\textbf{Results}: Helped keep \textbf{all services fully available} and resolved production issues on demand.
+
+\vspace{0.08cm}
+\textbf{GECAD} \hfill \textbf{Porto, Portugal} \\
+\textit{Researcher - Intern} \hfill Feb 2025 - Jun 2025 \\
+\begin{highlights}
+    \item Integrated a Host-based Intrusion Detection System (\textbf{HIDS}) on \textbf{Windows} hosts to monitor process traffic.
+
+    \item Developed a \textbf{machine learning} module to classify \textbf{SystemCalls} from host systems.
+    \item Implemented \textbf{SystemCall extraction} in critical Windows processes to feed the central server.
+\end{highlights}
+\textbf{Results}: Reached \textbf{93\% accuracy} detecting malicious Windows system calls without affecting the device.
+% Seção de Projetos
+\section{Projects}
+\textbf{HairDrop}\hfill \textbf{Sofia, Bulgaria} \\
+\textit{Team Leader} \hfill Sept 2024 \\
+\begin{highlights}
+    \item Implemented a secure full-stack application using \textbf{Rust} and \textbf{React}.
+    \item Applied secure coding principles: \textbf{SQL injection} prevention, \textbf{memory management}, and \textbf{API protection}.
+\end{highlights}
+
+% Seção de Atividades e Liderança
+\section{Certifications}
+\textbf{Fortinet Certified Fundamentals Cybersecurity} \hfill \textbf{Online} \\
+\textit{Fortinet Student} \hfill Setembro 2024 -- Janeiro 2025 \\
+\vspace{0.15cm}
+\noindent
+\begin{minipage}[t]{0.58\linewidth}
+  \section{Skills}
+  \setlength{\lineskip}{6pt}\setlength{\lineskiplimit}{6pt}%
+  \cvtag{Java}
+  \cvtag{C}
+  \cvtag{SQL}
+  \cvtag{React}
+  \cvtag{MongoDB}
+  \cvtag{Rust}
+  \cvtag{Git}
+  \cvtag{Python}
+  \cvtag{TypeScript}
+  \cvtag{Node.js}
+  \cvtag{PostgreSQL}
+  \cvtag{Kubernetes}
+  \cvtag{.NET}
+  \cvtag{Grafana}
+  \cvtag{Argo CD}
+  \cvtag{Redis}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.38\linewidth}
+  \section{Languages}
+  \cvskill{Portuguese}{5}
+  \cvskill{English}{4}
+  \cvskill{Spanish}{3}
+\end{minipage}
+
+
+\end{document}
