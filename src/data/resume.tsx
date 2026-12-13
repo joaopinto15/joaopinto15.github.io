@@ -80,13 +80,13 @@ export const DATA = {
       company: "Capgemini",
       href: "https://www.capgemini.com/pt-en/",
       badges: [],
-      location: "Hybird",
+      location: "Hybrid",
       title: "Associate Software Engineer",
       logoUrl: "/capgemini.svg",
       start: "January 2026",
       end: "Current",
       description:
-        "Contributed to the implementation, documentation, and maintenance of a .NET microservices-based application supporting a large-scale retail mobile platform. Hosted and managed services in a Kubernetes cluster, implemented observability with Grafana, and supported continuous deployments using ArgoCD.",
+        "Part of a team building .NET microservices for a large-scale retail mobile app. I work on DevOps with Kubernetes and Grafana and take part in the on-call rotation.",
     },
     {
       company: "GECAD",
@@ -98,7 +98,7 @@ export const DATA = {
       start: "January 2025",
       end: "November 2025",
       description:
-        "Conducted research and wrote a technical report focused on improving virus detection in Windows systems. The investigation explored monitoring WinAPI activity by tracking Windows API calls and using a machine learning model to analyze behavioral patterns, improving the detection of suspicious activity and strengthening security visibility on Windows endpoints.",
+        "Researched malware detection on Windows by tracking WinAPI calls and classifying them with a machine learning model, reaching 93% accuracy.",
     },
   ],
   education: [
